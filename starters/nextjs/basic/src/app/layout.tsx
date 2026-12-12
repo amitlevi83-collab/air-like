@@ -27,9 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="he" dir="rtl" className={`${heebo.variable} ${assistant.variable}`}>
-      <body className="font-sans antialiased bg-white text-[#182026]">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

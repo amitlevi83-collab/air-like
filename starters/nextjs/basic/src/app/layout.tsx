@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
-
+import { Heebo, Assistant } from "next/font/google";
 import "./globals.css";
-import { Header } from "./components";
+
+const heebo = Heebo({
+  subsets: ["hebrew", "latin"],
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-heebo",
+});
+
+const assistant = Assistant({
+  subsets: ["hebrew", "latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-assistant",
+});
 
 export const metadata: Metadata = {
-  title: "Next.js on Firebase App Hosting",
-  description: "",
+  title: "אייר לייק שירותי מיזוג | טכנאי מיזוג מוסמך בירושלים והסביבה",
+  description:
+    "התקנות, תיקונים ואחזקת מערכות מיזוג אוויר, VRF ומולטי אינוורטר בירושלים והסביבה. שירות אמין ומקצועי מבית אייר לייק שירותי מיזוג.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className="dark-theme">
-      <head>
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
-        <div className="dots" />
-        <Header />
+    <html lang="he" dir="rtl" className={`${heebo.variable} ${assistant.variable}`}>
+      <body className="font-sans antialiased bg-white text-[#182026]">
         {children}
-        <div className="bottom-gradient" />
       </body>
     </html>
   );

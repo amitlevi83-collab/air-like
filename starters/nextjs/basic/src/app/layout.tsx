@@ -4,7 +4,7 @@ import "./globals.css";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "700", "800"],
+  weight: ["400", "700", "800"],
   variable: "--font-heebo",
 });
 

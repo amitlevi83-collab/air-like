@@ -1,0 +1,70 @@
+.al-404-wrap {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  direction: rtl;
+  text-align: center;
+  font-family: var(--font-heebo), var(--font-assistant), system-ui, sans-serif;
+}
+
+.al-404-card {
+  max-width: 520px;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #dce5e8;
+  border-top: 6px solid #e05a1e;
+  border-radius: 24px;
+  padding: 36px 24px;
+  box-shadow: 0 20px 40px rgba(24, 32, 38, 0.08);
+}
+
+.al-404-code {
+  font-size: 56px;
+  font-weight: 900;
+  color: #e05a1e;
+  line-height: 1;
+  margin: 0 0 8px 0;
+}
+
+.al-404-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f4c5c;
+  margin: 0 0 12px 0;
+}
+
+.al-404-text {
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.65;
+  margin: 0 0 24px 0;
+}
+
+.al-404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.al-404-primary {
+  background-color: #e05a1e;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+.al-404-secondary {
+  background-color: #0f4c5c;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+}

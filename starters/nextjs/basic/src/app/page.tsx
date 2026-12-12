@@ -1,317 +1,470 @@
-"use client";
-
-import React, { useState } from "react";
-
-interface ChatMessage {
-  sender: "user" | "bot";
-  text: string;
+.page-shell {
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #182026;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
 }
 
-export default function HomePage() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      sender: "bot",
-      text: "שלום! אני העוזר הדיגיטלי של אייר לייק שירותי מיזוג. איך אוכל לסייע לך היום בנושא מיזוג, התקנה, תיקון או תיאום הגעה בירושלים והסביבה?",
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
+.container-box {
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
 
-  async function handleSendMessage(e: React.FormEvent) {
-    e.preventDefault();
-    const trimmed = input.trim();
-    if (!trimmed || loading) return;
+/* Header */
+.site-header {
+  background-color: #182026;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(15, 76, 92, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
 
-    setMessages((prev) => [...prev, { sender: "user", text: trimmed }]);
-    setInput("");
-    setLoading(true);
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+}
 
-    try {
-      const res = await fetch("/api/air-bot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: trimmed }),
-      });
+.header-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e05a1e;
+  margin: 0 0 2px 0;
+}
 
-      const data = await res.json();
-      const replyText =
-        typeof data?.reply === "string"
-          ? data.reply
-          : "ניתן ליצור קשר ישירות בטלפון 072-222-00-22 או במייל amit@air-like.co.il.";
+.header-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
 
-      setMessages((prev) => [...prev, { sender: "bot", text: replyText }]);
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: "bot",
-          text: "אירעה תקלה זמנית. ניתן לפנות ישירות בטלפון 072-222-00-22 או במייל amit@air-like.co.il.",
-        },
-      ]);
-    } finally {
-      setLoading(false);
-    }
-  }
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
 
-  return (
-    <div dir="rtl" className="min-h-screen bg-white text-[#182026] flex flex-col">
-      {/* Header */}
-      <header className="bg-[#182026] text-white border-b border-[#0F4C5C]/40 sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold tracking-wide text-[#E05A1E]">
-              טכנאי מיזוג מוסמך | ירושלים והסביבה
-            </p>
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-              אייר לייק שירותי מיזוג
-            </h1>
-          </div>
+.header-nav a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+}
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-white/90">
-            <a href="#services" className="hover:text-[#E05A1E] transition-colors">
-              שירותים
-            </a>
-            <a href="#why-us" className="hover:text-[#E05A1E] transition-colors">
-              למה אייר לייק
-            </a>
-            <a href="#assistant" className="hover:text-[#E05A1E] transition-colors">
-              עוזר דיגיטלי
-            </a>
-            <a href="#contact" className="hover:text-[#E05A1E] transition-colors">
-              צור קשר
-            </a>
-          </nav>
+.header-nav a:hover {
+  color: #e05a1e;
+}
 
-          <a
-            href="tel:0722220022"
-            className="bg-[#E05A1E] hover:bg-[#c84d16] text-white text-sm font-bold px-4 py-2.5 rounded-lg transition-colors"
-          >
-            072-222-00-22
-          </a>
-        </div>
-      </header>
+.phone-cta {
+  background-color: #e05a1e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+}
 
-      {/* Hero Section */}
-      <section className="bg-[#0F4C5C] text-white py-14 sm:py-20 px-4">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <span className="inline-block bg-[#182026] text-[#E05A1E] text-xs font-bold px-3 py-1.5 rounded-full">
-              שירות מקצועי, מדויק ואמין
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold leading-tight">
-              פתרונות מיזוג מתקדמים לבית ולעסק בירושלים והסביבה
-            </h2>
-            <p className="text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed">
-              התקנות מזגנים, איתור ותיקון תקלות, תחזוקה מונעת וליווי מקצועי
-              למערכות מיזוג ביתיות, מולטי אינוורטר ו-VRF — בעבודה מסודרת
-              ושקופה מהשיחה הראשונה ועד להפעלה מלאה.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href="#assistant"
-                className="bg-[#E05A1E] hover:bg-[#c84d16] text-white font-bold px-6 py-3 rounded-lg transition-colors"
-              >
-                שליחת פנייה מהירה
-              </a>
-              <a
-                href="#services"
-                className="bg-[#182026] hover:bg-[#182026]/90 text-white font-semibold px-6 py-3 rounded-lg border border-white/20 transition-colors"
-              >
-                פירוט השירותים
-              </a>
-            </div>
-          </div>
+.phone-cta:hover {
+  background-color: #c84d16;
+}
 
-          <div className="lg:col-span-5 bg-[#182026] rounded-2xl p-6 border border-white/10 space-y-4">
-            <h3 className="text-lg font-bold text-white">תיאום שירות ואבחון</h3>
-            <p className="text-sm text-white/80 leading-relaxed">
-              זקוקים לבדיקת תקלה, הצעת מחיר להתקנה או ייעוץ לפני רכישת
-              מערכת מיזוג? ניתן לפנות ישירות או דרך העוזר הדיגיטלי בעמוד.
-            </p>
-            <div className="space-y-2 text-sm pt-2 border-t border-white/10">
-              <div className="flex justify-between">
-                <span className="text-white/70">טלפון ישיר:</span>
-                <a href="tel:0722220022" className="font-bold text-[#E05A1E]">
-                  072-222-00-22
-                </a>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-white/70">אימייל:</span>
-                <a
-                  href="mailto:amit@air-like.co.il"
-                  className="font-semibold text-white hover:text-[#E05A1E]"
-                >
-                  amit@air-like.co.il
-                </a>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-white/70">אזור פעילות:</span>
-                <span className="font-semibold text-white">ירושלים והסביבה</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+/* Hero */
+.hero-section {
+  background-color: #0f4c5c;
+  color: #ffffff;
+  padding: 56px 16px;
+}
 
-      {/* Services Section */}
-      <section id="services" className="py-16 px-4 bg-[#F4F7F8]">
-        <div className="max-w-6xl mx-auto space-y-10">
-          <div className="max-w-2xl space-y-2">
-            <p className="text-sm font-bold text-[#0F4C5C]">השירותים שלנו</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182026]">
-              מענה מלא לכל צרכי המיזוג
-            </h2>
-          </div>
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  align-items: center;
+}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-[#D9E2E6] space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#0F4C5C] text-white font-bold flex items-center justify-center">
-                01
-              </div>
-              <h3 className="text-xl font-bold text-[#182026]">
-                התקנות מזגנים ומערכות מתקדמות
-              </h3>
-              <p className="text-sm text-[#4A5560] leading-relaxed">
-                התקנה נקייה ומדויקת של מזגנים עיליים, מיני מרכזיים, מולטי
-                אינוורטר ו-VRF תוך הקפדה על תשתיות, ניקוז תקין ובדיקות לחץ
-                וואקום.
-              </p>
-            </div>
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
 
-            <div className="bg-white rounded-xl p-6 border border-[#D9E2E6] space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#0F4C5C] text-white font-bold flex items-center justify-center">
-                02
-              </div>
-              <h3 className="text-xl font-bold text-[#182026]">
-                איתור ותיקון תקלות
-              </h3>
-              <p className="text-sm text-[#4A5560] leading-relaxed">
-                אבחון יסודי של ירידה בתפוקה, נזילות מים, רעשים חריגים, בעיות
-                חשמל ופיקוד או חוסר קרר/חימום, והחזרת המערכת לפעולה תקינה.
-              </p>
-            </div>
+.hero-badge {
+  display: inline-block;
+  width: fit-content;
+  background-color: #182026;
+  color: #e05a1e;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
 
-            <div className="bg-white rounded-xl p-6 border border-[#D9E2E6] space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#0F4C5C] text-white font-bold flex items-center justify-center">
-                03
-              </div>
-              <h3 className="text-xl font-bold text-[#182026]">
-                תחזוקה, ניקוי וייעוץ מקצועי
-              </h3>
-              <p className="text-sm text-[#4A5560] leading-relaxed">
-                תחזוקה שוטפת לבתים פרטיים, משרדים ועסקים בירושלים והסביבה,
-                כולל ייעוץ בהתאמת תפוקה ומיקום אופטימלי לכל חלל.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+.hero-heading {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+}
 
-      {/* Why Us Section */}
-      <section id="why-us" className="py-16 px-4 bg-white">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-xl bg-[#F4F7F8] border border-[#D9E2E6] space-y-2">
-            <h3 className="text-lg font-bold text-[#0F4C5C]">הסמכה ומקצועיות</h3>
-            <p className="text-sm text-[#4A5560] leading-relaxed">
-              עבודה לפי תקנים והנחיות מקצועיות עם ניסיון מעשי במערכות מיזוג
-              מגוונות.
-            </p>
-          </div>
-          <div className="p-6 rounded-xl bg-[#F4F7F8] border border-[#D9E2E6] space-y-2">
-            <h3 className="text-lg font-bold text-[#0F4C5C]">שקיפות ואמינות</h3>
-            <p className="text-sm text-[#4A5560] leading-relaxed">
-              הסבר ברור על מהות התקלה או ההתקנה לפני תחילת העבודה, ללא הפתעות
-              מיותרות.
-            </p>
-          </div>
-          <div className="p-6 rounded-xl bg-[#F4F7F8] border border-[#D9E2E6] space-y-2">
-            <h3 className="text-lg font-bold text-[#0F4C5C]">זמינות באזור ירושלים</h3>
-            <p className="text-sm text-[#4A5560] leading-relaxed">
-              מענה מסודר ומהיר לתושבי ירושלים והיישובים הסמוכים.
-            </p>
-          </div>
-        </div>
-      </section>
+.hero-text {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 640px;
+}
 
-      {/* Digital Assistant Section */}
-      <section id="assistant" className="py-16 px-4 bg-[#F4F7F8]">
-        <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-[#D9E2E6] p-6 sm:p-8 space-y-5">
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-[#E05A1E]">
-              עוזר שירות אינטראקטיבי
-            </span>
-            <h2 className="text-2xl font-extrabold text-[#182026]">
-              שאל את אייר-בוט
-            </h2>
-            <p className="text-sm text-[#4A5560]">
-              כתוב הודעה קצרה לגבי סוג המיזוג, התקלה או האזור, וקבל פרטי התקשרות
-              והכוונה מיידית.
-            </p>
-          </div>
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
 
-          <div className="space-y-3 max-h-80 overflow-y-auto p-4 rounded-xl bg-[#F4F7F8] border border-[#D9E2E6]">
-            {messages.map((msg, idx) => (
-              <div
-                key={idx}
-                className={`p-3.5 rounded-xl text-sm leading-relaxed max-w-[85%] ${
-                  msg.sender === "user"
-                    ? "bg-[#0F4C5C] text-white mr-auto"
-                    : "bg-white text-[#182026] border border-[#D9E2E6] ml-auto"
-                }`}
-              >
-                {msg.text}
-              </div>
-            ))}
-            {loading && (
-              <div className="text-xs text-[#4A5560] px-2">שולח הודעה...</div>
-            )}
-          </div>
+.btn-primary {
+  background-color: #e05a1e;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-block;
+}
 
-          <form onSubmit={handleSendMessage} className="flex gap-2">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="למשל: מזגן לא מקרר בירושלים, אשמח לתיאום בדיקה..."
-              className="flex-1 rounded-lg border border-[#D9E2E6] px-4 py-2.5 text-sm text-[#182026] focus:outline-none focus:border-[#0F4C5C]"
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="bg-[#E05A1E] hover:bg-[#c84d16] disabled:opacity-60 text-white font-bold px-5 py-2.5 rounded-lg text-sm transition-colors"
-            >
-              שלח
-            </button>
-          </form>
-        </div>
-      </section>
+.btn-primary:hover {
+  background-color: #c84d16;
+}
 
-      {/* Footer */}
-      <footer id="contact" className="mt-auto bg-[#182026] text-white py-10 px-4">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm">
-          <div className="space-y-1">
-            <p className="font-extrabold text-base">אייר לייק שירותי מיזוג</p>
-            <p className="text-white/75">ירושלים והסביבה</p>
-          </div>
-          <div className="space-y-1 sm:text-left">
-            <p>
-              טלפון:{" "}
-              <a href="tel:0722220022" className="text-[#E05A1E] font-bold">
-                072-222-00-22
-              </a>
-            </p>
-            <p>
-              מייל:{" "}
-              <a
-                href="mailto:amit@air-like.co.il"
-                className="hover:text-[#E05A1E] transition-colors"
-              >
-                amit@air-like.co.il
-              </a>
-            </p>
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #182026;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  opacity: 0.92;
+}
+
+.hero-card {
+  background-color: #182026;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+}
+
+.hero-card p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meta-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.meta-phone {
+  font-weight: 700;
+  color: #e05a1e;
+  text-decoration: none;
+}
+
+.meta-link {
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.meta-link:hover {
+  color: #e05a1e;
+}
+
+/* Sections */
+.section-muted {
+  padding: 64px 16px;
+  background-color: #f4f7f8;
+}
+
+.section-white {
+  padding: 64px 16px;
+  background-color: #ffffff;
+}
+
+.section-header {
+  max-width: 640px;
+  margin-bottom: 36px;
+}
+
+.section-kicker {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f4c5c;
+  margin: 0 0 6px 0;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #182026;
+  margin: 0;
+}
+
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #d9e2e6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #0f4c5c;
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.service-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #182026;
+  margin: 0;
+}
+
+.service-card p,
+.why-card p {
+  font-size: 14px;
+  color: #4a5560;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.why-card {
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #f4f7f8;
+  border: 1px solid #d9e2e6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.why-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f4c5c;
+  margin: 0;
+}
+
+/* Assistant */
+.assistant-box {
+  max-width: 768px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #d9e2e6;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assistant-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e05a1e;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.assistant-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #182026;
+  margin: 0 0 6px 0;
+}
+
+.assistant-desc {
+  font-size: 14px;
+  color: #4a5560;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f4f7f8;
+  border: 1px solid #d9e2e6;
+}
+
+.chat-bubble {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 85%;
+  white-space: pre-wrap;
+}
+
+.chat-bubble-user {
+  background-color: #0f4c5c;
+  color: #ffffff;
+  margin-right: auto;
+}
+
+.chat-bubble-bot {
+  background-color: #ffffff;
+  color: #182026;
+  border: 1px solid #d9e2e6;
+  margin-left: auto;
+}
+
+.chat-loading {
+  font-size: 12px;
+  color: #4a5560;
+  padding: 0 8px;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1;
+  border-radius: 8px;
+  border: 1px solid #d9e2e6;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #182026;
+  font-family: inherit;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #0f4c5c;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: auto;
+  background-color: #182026;
+  color: #ffffff;
+  padding: 40px 16px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.footer-brand {
+  font-weight: 800;
+  font-size: 16px;
+  margin: 0 0 4px 0;
+}
+
+.footer-sub {
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-contacts p {
+  margin: 0;
+}
+
+.footer-phone {
+  color: #e05a1e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-mail {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-mail:hover {
+  color: #e05a1e;
 }

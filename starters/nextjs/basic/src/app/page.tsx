@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import "./page.css";
 
 interface ChatMessage {
@@ -54,15 +55,15 @@ const TESTIMONIALS = [
 ];
 
 const GALLERY_ITEMS = [
-  { src: "gallery-1.webp", alt: "התקנת מזגן עילי ירושלים", extra: false },
-  { src: "gallery-2.webp", alt: "ניקוי מזגן עמוק - עבודת שטח", extra: false },
-  { src: "gallery-3.webp", alt: "התקנת מזגן מיני מרכזי בצורה נקייה", extra: false },
-  { src: "gallery-4.webp", alt: "טכנאי מזגנים בפעולה - אייר לייק", extra: true },
-  { src: "gallery-5.webp", alt: "תיקון מזגן דולף בירושלים", extra: true },
-  { src: "gallery-6.webp", alt: "התקנת מנוע מזגן חיצוני בטיחותי", extra: true },
-  { src: "gallery-7.webp", alt: "טיפול מונע ותחזוקת מזגנים", extra: true },
-  { src: "gallery-8.webp", alt: "התקנת מזגן חדש בסלון", extra: true },
-  { src: "gallery-9.webp", alt: "התקנה אסתטית - אייר לייק שירותי מיזוג", extra: true },
+  { src: "/gallery-1.webp", alt: "התקנת מזגן עילי ירושלים", extra: false },
+  { src: "/gallery-2.webp", alt: "ניקוי מזגן עמוק - עבודת שטח", extra: false },
+  { src: "/gallery-3.webp", alt: "התקנת מזגן מיני מרכזי בצורה נקייה", extra: false },
+  { src: "/gallery-4.webp", alt: "טכנאי מזגנים בפעולה - אייר לייק", extra: true },
+  { src: "/gallery-5.webp", alt: "תיקון מזגן דולף בירושלים", extra: true },
+  { src: "/gallery-6.webp", alt: "התקנת מנוע מזגן חיצוני בטיחותי", extra: true },
+  { src: "/gallery-7.webp", alt: "טיפול מונע ותחזוקת מזגנים", extra: true },
+  { src: "/gallery-8.webp", alt: "התקנת מזגן חדש בסלון", extra: true },
+  { src: "/gallery-9.webp", alt: "התקנה אסתטית - אייר לייק שירותי מיזוג", extra: true },
 ];
 
 export default function HomePage() {
@@ -97,7 +98,7 @@ export default function HomePage() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       sender: "bot",
-      text: "שלום! אני העוזר הדיגיטלי של אייר לייק שירותי מיזוג. ענה על כל שאלה בתחום מיזוג האוויר, התקנות, ניקוי עמוק או תיאום הגעה בירושלים והסביבה.",
+      text: "שלום! אני העוזר הדיגיטלי של אייר לייק שירותי מיזוג. אענה על כל שאלה בתחום מיזוג האוויר, התקנות, ניקוי עמוק או תיאום הגעה בירושלים והסביבה.",
     },
   ]);
   const [aiInput, setAiInput] = useState("");
@@ -230,7 +231,7 @@ export default function HomePage() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
-              <img src="logo.webp" alt="אייר לייק - טכנאי מזגנים בירושלים" className="al-logo-img" />
+              <img src="/logo.webp" alt="אייר לייק - טכנאי מזגנים בירושלים" className="al-logo-img" />
               <div>
                 <h1 className="al-brand-title">
                   <span className="al-brand-accent-red">א</span>ייר{" "}
@@ -291,7 +292,7 @@ export default function HomePage() {
         <div className="al-header-subbar">
           <div className="al-container al-header-row">
             <div className="al-license-box">
-              <img src="לוגו העבודה.webp" alt="לוגו משרד העבודה" style={{ height: 32, width: "auto" }} />
+              <img src="/לוגו העבודה.webp" alt="לוגו משרד העבודה" style={{ height: 32, width: "auto" }} />
               <p className="al-license-text">
                 מתקין מוסמך | מס&apos; <span className="al-license-code" dir="ltr">AR-01851</span> • דרגה 2
               </p>
@@ -360,10 +361,10 @@ export default function HomePage() {
             <div className="al-container">
               <p className="al-brands-label">מתקין מורשה של המותגים המובילים</p>
               <div className="al-brands-list">
-                <img src="brand-tornado.webp" alt="מתקין מורשה טורנדו" className="al-brand-img" />
-                <img src="brand-tadiran.webp" alt="מתקין מורשה תדיראן" className="al-brand-img" />
-                <img src="brand-electra.webp" alt="מתקין מורשה אלקטרה" className="al-brand-img" />
-                <img src="brand-mitsubishi.webp" alt="מתקין מורשה מיצובישי" className="al-brand-img" />
+                <img src="/brand-tornado.webp" alt="מתקין מורשה טורנדו" className="al-brand-img" />
+                <img src="/brand-tadiran.webp" alt="מתקין מורשה תדיראן" className="al-brand-img" />
+                <img src="/brand-electra.webp" alt="מתקין מורשה אלקטרה" className="al-brand-img" />
+                <img src="/brand-mitsubishi.webp" alt="מתקין מורשה מיצובישי" className="al-brand-img" />
               </div>
             </div>
           </section>
@@ -610,35 +611,47 @@ export default function HomePage() {
               </p>
 
               <div className="al-grid-3">
-                <div className="al-blog-card">
-                  <img src="filter.webp" alt="איך לנקות פילטר מזגן" className="al-blog-img" />
+                <Link
+                  href="/blog/clean-filter"
+                  className="al-blog-card"
+                  style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                >
+                  <img src="/filter.webp" alt="איך לנקות פילטר מזגן" className="al-blog-img" />
                   <div className="al-blog-body">
                     <h4 className="al-blog-title">איך לנקות פילטר של מזגן לבד?</h4>
                     <p className="al-blog-desc">
                       פעולה פשוטה שמונעת עומס על המדחס ומשפרת את זרימת האוויר ואיכותו בחדר.
                     </p>
                   </div>
-                </div>
+                </Link>
 
-                <div className="al-blog-card">
-                  <img src="minitop.jpg" alt="מזגן מיני מרכזי או מזגן עילי" className="al-blog-img" />
+                <Link
+                  href="/blog/mini-vs-split"
+                  className="al-blog-card"
+                  style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                >
+                  <img src="/minitop.jpg" alt="מזגן מיני מרכזי או מזגן עילי" className="al-blog-img" />
                   <div className="al-blog-body">
                     <h4 className="al-blog-title">מזגן מיני מרכזי או מזגן עילי בכל חדר?</h4>
                     <p className="al-blog-desc">
                       התאמת המערכת הנכונה לחלוקת החדרים, צריכת החשמל והנוחות היומיומית.
                     </p>
                   </div>
-                </div>
+                </Link>
 
-                <div className="al-blog-card">
-                  <img src="sameer.jpg" alt="הכנת המזגן לקיץ" className="al-blog-img" />
+                <Link
+                  href="/blog/summer-prep"
+                  className="al-blog-card"
+                  style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                >
+                  <img src="/sameer.jpg" alt="הכנת המזגן לקיץ" className="al-blog-img" />
                   <div className="al-blog-body">
                     <h4 className="al-blog-title">הכנת המזגן לקיץ: מה חשוב לבדוק</h4>
                     <p className="al-blog-desc">
                       בדיקת תקינות, ניקוי יסודי וכיוון טמפרטורה מאוזנת לפני עומסי החום.
                     </p>
                   </div>
-                </div>
+                </Link>
               </div>
 
               <div style={{ marginTop: 28, textAlign: "center" }}>
@@ -669,7 +682,7 @@ export default function HomePage() {
                     הצוות המקצועי שלנו זמין לכל שאלה, ייעוץ או קריאת שירות מהירה בירושלים והסביבה.
                   </p>
                   <img
-                    src={isPromo ? "promo-banner.webp" : "contact-banner.webp"}
+                    src={isPromo ? "/promo-banner.webp" : "/contact-banner.webp"}
                     alt="שירותי מיזוג אייר לייק"
                     style={{ width: "100%", borderRadius: 16, maxHeight: 230, objectFit: "cover" }}
                   />
@@ -736,7 +749,7 @@ export default function HomePage() {
                 </form>
 
                 <div className="al-license-white-card">
-                  <img src="לוגו העבודה.webp" alt="לוגו משרד העבודה" style={{ height: 42, width: "auto" }} />
+                  <img src="/לוגו העבודה.webp" alt="לוגו משרד העבודה" style={{ height: 42, width: "auto" }} />
                   <p style={{ margin: 0, fontWeight: 800, fontSize: 15 }}>
                     מתקין מוסמך | מס&apos; <span style={{ color: "#e05a1e" }} dir="ltr">AR-01851</span> • דרגה 2
                   </p>
@@ -764,222 +777,171 @@ export default function HomePage() {
               <h2 className="al-section-heading" style={{ marginBottom: 8 }}>
                 מחשבון (BTU / כ&quot;ס) ומידע טכני
               </h2>
-              <p className="al-card-text">חישוב התאמת עוצמה לחלל, טיפים, שאלות נפוצות ויועץ דיגיטלי.</p>
-            </div>
+              <p className="al-card-text">חישוב התאמת עוצמת מזגן לחלל ושאלות מקצועיות.</p>
 
-            <div className="al-subtabs">
-              <button
-                type="button"
-                onClick={() => setInnerTab("tips")}
-                className={`al-subtab-btn ${innerTab === "tips" ? "al-subtab-btn--active" : ""}`}
-              >
-                טיפים למיזוג יעיל
-              </button>
-              <button
-                type="button"
-                onClick={() => setInnerTab("calc")}
-                className={`al-subtab-btn ${innerTab === "calc" ? "al-subtab-btn--active" : ""}`}
-              >
-                מחשבון עוצמה
-              </button>
-              <button
-                type="button"
-                onClick={() => setInnerTab("guide")}
-                className={`al-subtab-btn ${innerTab === "guide" ? "al-subtab-btn--active" : ""}`}
-              >
-                מידע טכני
-              </button>
-              <button
-                type="button"
-                onClick={() => setInnerTab("ai")}
-                className={`al-subtab-btn ${innerTab === "ai" ? "al-subtab-btn--active" : ""}`}
-              >
-                יועץ טכני AI
-              </button>
+              <div className="al-inner-tabs">
+                <button
+                  type="button"
+                  onClick={() => setInnerTab("calc")}
+                  className={`al-inner-tab-btn ${innerTab === "calc" ? "al-inner-tab-btn--active" : ""}`}
+                >
+                  מחשבון BTU וכ&quot;ס
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInnerTab("tips")}
+                  className={`al-inner-tab-btn ${innerTab === "tips" ? "al-inner-tab-btn--active" : ""}`}
+                >
+                  טיפים לתחזוקה
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInnerTab("guide")}
+                  className={`al-inner-tab-btn ${innerTab === "guide" ? "al-inner-tab-btn--active" : ""}`}
+                >
+                  מדריך בחירת מזגן
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInnerTab("ai")}
+                  className={`al-inner-tab-btn ${innerTab === "ai" ? "al-inner-tab-btn--active" : ""}`}
+                >
+                  עוזר AI מיזוג
+                </button>
+              </div>
             </div>
 
             {innerTab === "calc" && (
-              <div className="al-calc-grid">
-                <div className="al-card al-form-stack" style={{ gap: 20 }}>
+              <div className="al-calc-card">
+                <div className="al-calc-grid">
                   <div>
-                    <label style={{ display: "block", fontWeight: 800, marginBottom: 8 }}>
-                      גודל החדר (מ&quot;ר): {validSize} מ&quot;ר
+                    <div className="al-field-group">
+                      <label className="al-field-label">גודל החלל (במ&quot;ר):</label>
+                      <input
+                        type="number"
+                        min={5}
+                        max={100}
+                        value={roomSize}
+                        onChange={(e) => setRoomSize(Number(e.target.value))}
+                        className="al-field-input"
+                      />
+                    </div>
+
+                    <div className="al-field-group">
+                      <label className="al-field-label">סוג החלל:</label>
+                      <select
+                        value={roomType}
+                        onChange={(e) => setRoomType(e.target.value as "bedroom" | "livingRoom")}
+                        className="al-field-input"
+                      >
+                        <option value="bedroom">חדר שינה / חדר עבודה</option>
+                        <option value="livingRoom">סלון / חלל מרכזי</option>
+                      </select>
+                    </div>
+
+                    <div className="al-field-group">
+                      <label className="al-field-label">חשיפה לשמש:</label>
+                      <select
+                        value={sunExposure}
+                        onChange={(e) => setSunExposure(e.target.value as "normal" | "high")}
+                        className="al-field-input"
+                      >
+                        <option value="normal">רגילה</option>
+                        <option value="high">גבוהה / חלונות גדולים</option>
+                      </select>
+                    </div>
+
+                    <label style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, cursor: "pointer" }}>
+                      <input
+                        type="checkbox"
+                        checked={topFloor}
+                        onChange={(e) => setTopFloor(e.target.checked)}
+                        style={{ width: 18, height: 18 }}
+                      />
+                      <span>קומה אחרונה / גג חשוף</span>
                     </label>
-                    <input
-                      type="range"
-                      min={5}
-                      max={100}
-                      value={validSize}
-                      onChange={(e) => setRoomSize(Number(e.target.value))}
-                      style={{ width: "100%" }}
-                    />
                   </div>
 
-                  <div>
-                    <label style={{ display: "block", fontWeight: 800, marginBottom: 8 }}>סוג החדר</label>
-                    <div className="al-choice-grid">
-                      <button
-                        type="button"
-                        onClick={() => setRoomType("bedroom")}
-                        className={`al-choice-btn ${roomType === "bedroom" ? "al-choice-btn--active" : ""}`}
-                      >
-                        חדר שינה
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setRoomType("livingRoom")}
-                        className={`al-choice-btn ${roomType === "livingRoom" ? "al-choice-btn--active" : ""}`}
-                      >
-                        סלון
-                      </button>
-                    </div>
+                  <div className="al-result-box">
+                    <p style={{ margin: "0 0 8px 0", fontWeight: 700, color: "#64748b" }}>הספק מומלץ לחלל</p>
+                    <div className="al-result-btu">{roundedBtu.toLocaleString()} BTU</div>
+                    <div className="al-result-hp">כ-{recommendedHp} כוח סוס (כ&quot;ס)</div>
+                    <p style={{ margin: "0 0 20px 0", fontSize: 13, color: "#475569", lineHeight: 1.5 }}>
+                      החישוב הוא אומדן ראשוני. להתאמה מדויקת בשטח כולל VRF ומולטי אינוורטר בירושלים והסביבה — נשמח
+                      לבדוק יחד.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={goToContactSection}
+                      className="al-btn-accent"
+                      style={{ width: "100%", borderRadius: 12 }}
+                    >
+                      הזמן בדיקה והצעת מחיר
+                    </button>
                   </div>
-
-                  <div>
-                    <label style={{ display: "block", fontWeight: 800, marginBottom: 8 }}>חשיפה לשמש</label>
-                    <div className="al-choice-grid">
-                      <button
-                        type="button"
-                        onClick={() => setSunExposure("normal")}
-                        className={`al-choice-btn ${sunExposure === "normal" ? "al-choice-btn--active" : ""}`}
-                      >
-                        רגילה / מוצלת
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSunExposure("high")}
-                        className={`al-choice-btn ${sunExposure === "high" ? "al-choice-btn--active" : ""}`}
-                      >
-                        שמש ישירה
-                      </button>
-                    </div>
-                  </div>
-
-                  <label style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, cursor: "pointer" }}>
-                    <input
-                      type="checkbox"
-                      checked={topFloor}
-                      onChange={(e) => setTopFloor(e.target.checked)}
-                    />
-                    <span>החדר נמצא בקומה אחרונה (מתחת לגג בטון)?</span>
-                  </label>
-                </div>
-
-                <div className="al-result-box">
-                  <h3 style={{ margin: "0 0 14px 0", fontSize: 18 }}>ההמלצה שלנו עבורך</h3>
-                  <div style={{ marginBottom: 16 }}>
-                    <div style={{ fontSize: 12, opacity: 0.8 }}>כוח סוס מומלץ</div>
-                    <div style={{ fontSize: 42, fontWeight: 900, color: "#f7b267" }}>{recommendedHp} כ&quot;ס</div>
-                  </div>
-                  <div
-                    style={{
-                      backgroundColor: "rgba(255,255,255,0.12)",
-                      padding: 14,
-                      borderRadius: 12,
-                      marginBottom: 18,
-                    }}
-                  >
-                    <div style={{ fontSize: 12, opacity: 0.85 }}>תפוקת קירור נדרשת</div>
-                    <div style={{ fontSize: 22, fontWeight: 800 }}>{roundedBtu.toLocaleString()} BTU/h</div>
-                  </div>
-                  <a
-                    href={`https://wa.me/972722220022?text=${encodeURIComponent(
-                      `היי! חישבתי במחשבון לחדר ${validSize} מ"ר (${recommendedHp} כ"ס / ${roundedBtu} BTU), אשמח לייעוץ והצעת מחיר.`
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="al-btn-accent"
-                    style={{ width: "100%", borderRadius: 12, fontSize: 15 }}
-                  >
-                    שליחה לוואטסאפ לייעוץ
-                  </a>
                 </div>
               </div>
             )}
 
             {innerTab === "tips" && (
-              <div className="al-grid-2">
-                <div className="al-card">
-                  <h3 className="al-card-title">ניקוי המזגן</h3>
-                  <p className="al-card-text">ניקוי פילטרים שוטף שומר על זרימת אוויר תקינה ומונע עומס מיותר.</p>
-                </div>
-                <div className="al-card">
-                  <h3 className="al-card-title">טמפרטורה מומלצת</h3>
-                  <p className="al-card-text">כיוון ל-24–25 מעלות מספק נוחות טובה ומאזן יעיל בצריכת החשמל.</p>
-                </div>
-                <div className="al-card">
-                  <h3 className="al-card-title">כיוון פתחי האוויר</h3>
-                  <p className="al-card-text">כיוון מניפות המזגן כלפי מעלה מסייע לפיזור אחיד של אוויר קריר בחלל.</p>
-                </div>
-                <div className="al-card">
-                  <h3 className="al-card-title">סגירת חלונות ודלתות</h3>
-                  <p className="al-card-text">שמירה על חלל סגור בזמן הפעלה מונעת בריחת מיזוג ומקצרת זמני עבודה.</p>
-                </div>
+              <div className="al-calc-card">
+                <h3 style={{ fontSize: 22, fontWeight: 900, marginTop: 0 }}>טיפים לשמירה על המזגן</h3>
+                <p className="al-card-text" style={{ textAlign: "right", marginBottom: 12 }}>
+                  <strong>1. ניקוי פילטרים קבוע:</strong> מומלץ לשטוף את רשתות הפילטר אחת לחודש-חודשיים בעונות החמות
+                  והקרות.
+                </p>
+                <p className="al-card-text" style={{ textAlign: "right", marginBottom: 12 }}>
+                  <strong>2. כיוון טמפרטורה מאוזן:</strong> בקיץ 24–25 מעלות ובחורף 21–22 מעלות חוסכות חשמל ושומרות על
+                  המדחס.
+                </p>
+                <p className="al-card-text" style={{ textAlign: "right" }}>
+                  <strong>3. ניקוי עמוק תקופתי:</strong> הסרת עובש ולכלוך מהמניפה והסוללה משפרת זרימת אוויר ומונעת
+                  ריחות ונזילות.
+                </p>
               </div>
             )}
 
             {innerTab === "guide" && (
-              <div className="al-card al-form-stack" style={{ gap: 16 }}>
-                <h3 style={{ margin: 0, fontSize: 20, fontWeight: 900, color: "#0f4c5c" }}>
-                  מידע טכני ושאלות נפוצות
-                </h3>
-                <p style={{ margin: 0, lineHeight: 1.65 }}>
-                  <strong>מה ההבדל בין כוח סוס ל-BTU?</strong> BTU/h היא יחידת המדידה המקצועית לתפוקת קירור, כאשר
-                  1 כ&quot;ס שווה בקירוב ל-9,000 BTU/h.
+              <div className="al-calc-card">
+                <h3 style={{ fontSize: 22, fontWeight: 900, marginTop: 0 }}>מדריך בחירת מערכת מיזוג</h3>
+                <p className="al-card-text" style={{ textAlign: "right", marginBottom: 12 }}>
+                  <strong>מזגן עילי לחדר:</strong> פתרון ממוקד וחסכוני לחדר בודד או סלון מוגדר.
                 </p>
-                <p style={{ margin: 0, lineHeight: 1.65 }}>
-                  <strong>למה מזגן מטפטף?</strong> לרוב בשל סתימה בצינור הניקוז או הצטברות לכלוך ואבנית בתעלת
-                  הניקוז והסוללה.
+                <p className="al-card-text" style={{ textAlign: "right", marginBottom: 12 }}>
+                  <strong>מיני מרכזי / מולטי אינוורטר:</strong> מתאים לדירות ומשפחות המעוניינות בבקרה על כמה חללים
+                  במקביל.
                 </p>
-                <p style={{ margin: 0, lineHeight: 1.65 }}>
-                  <strong>כל כמה זמן לנקות פילטרים?</strong> מומלץ לבדוק ולנקות אחת לחודש–חודשיים בעונות הפעילות.
+                <p className="al-card-text" style={{ textAlign: "right" }}>
+                  <strong>מערכות VRF:</strong> פתרון מתקדם לבתים גדולים, מבנים ומשרדים עם גמישות מרבית בצנרת ובשליטה.
                 </p>
               </div>
             )}
 
             {innerTab === "ai" && (
-              <div className="al-chat-card">
-                <div className="al-chat-header">
-                  <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>יועץ טכני AI — אייר-בוט</h3>
+              <div className="al-calc-card">
+                <h3 style={{ fontSize: 22, fontWeight: 900, marginTop: 0 }}>עוזר AI של אייר לייק שירותי מיזוג</h3>
+                <div className="al-quick-prompts">
+                  {[
+                    "כמה כוח סוס צריך לסלון 30 מ״ר?",
+                    "למה המזגן מטפטף מים פנימה?",
+                    "מה כולל ניקוי מזגן עמוק?",
+                  ].map((q) => (
+                    <button key={q} type="button" onClick={() => sendBotPrompt(q)} className="al-quick-btn">
+                      {q}
+                    </button>
+                  ))}
                 </div>
 
-                <div className="al-chat-messages">
-                  {messages.map((msg, idx) => (
+                <div className="al-chat-box">
+                  {messages.map((m, i) => (
                     <div
-                      key={idx}
-                      className={msg.sender === "user" ? "al-bubble-user" : "al-bubble-bot"}
+                      key={i}
+                      className={`al-chat-msg ${m.sender === "user" ? "al-chat-msg--user" : "al-chat-msg--bot"}`}
                     >
-                      {msg.text}
+                      {m.text}
                     </div>
                   ))}
-                  {aiLoading && <div className="al-bubble-bot">שולח הודעה...</div>}
-                </div>
-
-                <div className="al-quick-row">
-                  <button type="button" onClick={() => sendBotPrompt("איך מגיעים אליכם?")} className="al-quick-btn">
-                    איך מגיעים?
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => sendBotPrompt("מה עלות ביקור או בדיקת תקלות?")}
-                    className="al-quick-btn"
-                  >
-                    עלות ביקור?
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => sendBotPrompt("כמה עולה ניקוי מזגנים עמוק?")}
-                    className="al-quick-btn"
-                  >
-                    ניקוי עמוק?
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => sendBotPrompt("האם ניתן לקבל הצעת מחיר?")}
-                    className="al-quick-btn"
-                  >
-                    הצעת מחיר?
-                  </button>
+                  {aiLoading && <div className="al-chat-msg al-chat-msg--bot">מקליד תשובה...</div>}
                 </div>
 
                 <form
@@ -993,11 +955,11 @@ export default function HomePage() {
                     type="text"
                     value={aiInput}
                     onChange={(e) => setAiInput(e.target.value)}
-                    placeholder="הקלד את שאלתך כאן..."
-                    className="al-input"
-                    style={{ border: "1px solid #cbd5e1" }}
+                    placeholder="כתבו שאלה על מיזוג אוויר..."
+                    className="al-field-input"
+                    style={{ flex: 1 }}
                   />
-                  <button type="submit" disabled={aiLoading} className="al-btn-accent" style={{ borderRadius: 12, fontSize: 14, padding: "10px 18px" }}>
+                  <button type="submit" disabled={aiLoading} className="al-btn-accent" style={{ borderRadius: 12 }}>
                     שלח
                   </button>
                 </form>
@@ -1009,218 +971,168 @@ export default function HomePage() {
 
       {/* Cleaning View */}
       {activeTab === "cleaning" && (
-        <main style={{ flexGrow: 1 }}>
-          <section className="al-section">
-            <div className="al-container" style={{ maxWidth: 860, textAlign: "center" }}>
-              <h2 className="al-hero-title" style={{ color: "#182026", fontStyle: "normal" }}>
-                ניקוי מזגנים עמוק ויסודי
-                <span className="al-hero-highlight" style={{ color: "#e05a1e" }}>
-                  אוויר נקי יותר וזרימה תקינה
-                </span>
+        <main className="al-section" style={{ flexGrow: 1 }}>
+          <div className="al-container" style={{ maxWidth: 920 }}>
+            <div style={{ textAlign: "center", marginBottom: 28 }}>
+              <h2 className="al-section-heading" style={{ marginBottom: 8 }}>
+                ניקוי מזגנים עמוק — לפני ואחרי
               </h2>
-              <p className="al-card-text" style={{ fontSize: 17, marginBottom: 24 }}>
-                ניקוי מקצועי של יחידות הפנים והסוללה לטיפול בהצטברות אבק, עובש וריחות לא נעימים.
-              </p>
-
-              <div className="al-ba-wrap">
-                <img src="before.jpg" alt="לפני ניקוי עמוק" className="al-ba-img" />
-                <div className="al-ba-after" style={{ width: `${baPercent}%` }}>
-                  <img src="after.jpg" alt="אחרי ניקוי עמוק" className="al-ba-img" />
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={baPercent}
-                  onChange={(e) => setBaPercent(Number(e.target.value))}
-                  className="al-ba-range"
-                  aria-label="השוואת לפני ואחרי"
-                />
-              </div>
-
-              <div style={{ marginTop: 24 }}>
-                <a
-                  href={`https://wa.me/972722220022?text=${encodeURIComponent(
-                    "היי! אשמח לפרטים והצעת מחיר על ניקוי עמוק למזגן שלי."
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="al-btn-accent"
-                >
-                  הזמנת ניקוי מזגן בוואטסאפ
-                </a>
-              </div>
+              <p className="al-card-text">גררו את הסליידר כדי לראות את ההבדל בין מזגן מלוכלך למזגן נקי ומחוטא.</p>
             </div>
-          </section>
+
+            <div className="al-ba-wrapper">
+              <img src="/before-clean.jpg" alt="לפני ניקוי מזגן עמוק" className="al-ba-img" />
+              <div className="al-ba-after-layer" style={{ width: `${baPercent}%` }}>
+                <img src="/after-clean.jpg" alt="אחרי ניקוי מזגן עמוק" className="al-ba-img" />
+              </div>
+              <span className="al-ba-badge al-ba-badge--before">לפני</span>
+              <span className="al-ba-badge al-ba-badge--after">אחרי</span>
+            </div>
+
+            <div className="al-ba-slider-row">
+              <label htmlFor="baRange" style={{ fontWeight: 800 }}>
+                מיקום חלוקה: {baPercent}%
+              </label>
+              <input
+                id="baRange"
+                type="range"
+                min={5}
+                max={95}
+                value={baPercent}
+                onChange={(e) => setBaPercent(Number(e.target.value))}
+                style={{ flex: 1 }}
+              />
+            </div>
+
+            <div style={{ marginTop: 28, textAlign: "center" }}>
+              <button type="button" onClick={goToContactSection} className="al-btn-accent">
+                הזמן ניקוי מזגן עמוק עכשיו
+              </button>
+            </div>
+          </div>
         </main>
       )}
 
       {/* Footer */}
-      <footer id="footer-contact-details" className="al-footer">
+      <footer className="al-footer">
         <div className="al-container">
           <div className="al-footer-grid">
             <div>
-              <h3 style={{ color: "#ffffff", margin: "0 0 10px 0", fontSize: 18, fontWeight: 900 }}>
-                אייר לייק שירותי מיזוג
-              </h3>
-              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.65 }}>
-                פתרונות מיזוג מתקדמים לבתים ולעסקים בירושלים והסביבה – התקנות, תיקון תקלות, תחזוקה וניקוי עמוק
-                על ידי טכנאי מוסמך.
+              <h4 className="al-footer-title">אייר לייק שירותי מיזוג</h4>
+              <p className="al-footer-text">
+                התקנות, תיקונים, תחזוקה וניקוי עמוק למערכות מיזוג אוויר, מולטי אינוורטר ו-VRF בירושלים והסביבה.
+              </p>
+              <p className="al-footer-text" style={{ marginTop: 10 }}>
+                מתקין מוסמך • רישיון מספר <span dir="ltr">AR-01851</span> • דרגה 2
               </p>
             </div>
 
-            <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
-              <img src="profile-me.webp" alt="עמית לוי - אייר לייק" className="al-profile-img" />
-              <div>
-                <h3 style={{ color: "#ffffff", margin: "0 0 10px 0", fontSize: 18, fontWeight: 800 }}>
-                  יצירת קשר
-                </h3>
-                <p style={{ margin: "0 0 6px 0" }}>
-                  טלפון:{" "}
-                  <a href="tel:0722220022" style={{ color: "#f7b267", fontWeight: 800, textDecoration: "none" }}>
-                    072-222-0022
-                  </a>
-                </p>
-                <p style={{ margin: "0 0 6px 0" }}>
-                  מייל:{" "}
-                  <a href="mailto:amit@air-like.co.il" style={{ color: "#ffffff", textDecoration: "none" }}>
-                    amit@air-like.co.il
-                  </a>
-                </p>
-                <p style={{ margin: 0 }}>אזור שירות: ירושלים והסביבה</p>
-              </div>
+            <div>
+              <h4 className="al-footer-title">ניווט מהיר</h4>
+              <ul className="al-footer-links">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab("main");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="al-footer-link-btn"
+                  >
+                    עמוד הבית
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab("cleaning");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="al-footer-link-btn"
+                  >
+                    ניקוי מזגנים
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab("calculator");
+                      setInnerTab("calc");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="al-footer-link-btn"
+                  >
+                    מחשבון BTU ומידע טכני
+                  </button>
+                </li>
+                <li>
+                  <Link href="/blog/clean-filter" className="al-footer-link-anchor">
+                    מדריך ניקוי פילטר
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/mini-vs-split" className="al-footer-link-anchor">
+                    מיני מרכזי או עילי
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/summer-prep" className="al-footer-link-anchor">
+                    הכנת המזגן לקיץ
+                  </Link>
+                </li>
+              </ul>
             </div>
 
             <div>
-              <h3 style={{ color: "#ffffff", margin: "0 0 10px 0", fontSize: 18, fontWeight: 800 }}>
-                הרשתות החברתיות שלי
-              </h3>
-              <div className="al-social-row">
-                <a href="https://www.instagram.com/air.like.israel" target="_blank" rel="noreferrer" className="al-social-link">
-                  Instagram
+              <h4 className="al-footer-title">פרטי קשר</h4>
+              <p className="al-footer-text">
+                טלפון:{" "}
+                <a href="tel:0722220022" dir="ltr" style={{ color: "#ffffff", fontWeight: 700 }}>
+                  072-222-0022
                 </a>
-                <a href="https://www.tiktok.com/@air.like" target="_blank" rel="noreferrer" className="al-social-link">
-                  TikTok
+              </p>
+              <p className="al-footer-text" style={{ marginTop: 6 }}>
+                אימייל:{" "}
+                <a href="mailto:amit@air-like.co.il" style={{ color: "#ffffff", fontWeight: 700 }}>
+                  amit@air-like.co.il
                 </a>
-                <a href="https://www.facebook.com/Air.Like.israel" target="_blank" rel="noreferrer" className="al-social-link">
-                  Facebook
-                </a>
-                <a href="https://www.youtube.com/@airlike" target="_blank" rel="noreferrer" className="al-social-link">
-                  YouTube
-                </a>
+              </p>
+              <p className="al-footer-text" style={{ marginTop: 6 }}>
+                אזור שירות: ירושלים והסביבה
+              </p>
+              <div className="al-footer-legal-row">
+                <button type="button" onClick={() => setShowA11yModal(true)} className="al-footer-link-btn">
+                  הצהרת נגישות
+                </button>
+                <span>•</span>
+                <button type="button" onClick={() => setShowPrivacyModal(true)} className="al-footer-link-btn">
+                  מדיניות פרטיות
+                </button>
               </div>
             </div>
           </div>
 
           <div className="al-footer-bottom">
-            <span>© 2026 כל הזכויות שמורות לאייר לייק שירותי מיזוג.</span>
-            <button type="button" onClick={() => setShowA11yModal(true)} className="al-link-btn">
-              הצהרת נגישות
-            </button>
-            <button type="button" onClick={() => setShowPrivacyModal(true)} className="al-link-btn">
-              מדיניות פרטיות
-            </button>
+            © {new Date().getFullYear()} אייר לייק שירותי מיזוג. כל הזכויות שמורות.
           </div>
         </div>
       </footer>
 
-      {/* Mobile Bottom Nav */}
-      <nav className="al-mobile-nav">
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTab("main");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className={`al-mobile-btn ${isMainVisible ? "al-mobile-btn--active" : ""}`}
-        >
-          ראשי
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTab("calculator");
-            setInnerTab("calc");
-          }}
-          className={`al-mobile-btn ${activeTab === "calculator" && innerTab !== "ai" ? "al-mobile-btn--active" : ""}`}
-        >
-          מחשבון
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTab("cleaning");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className={`al-mobile-btn ${activeTab === "cleaning" ? "al-mobile-btn--active" : ""}`}
-        >
-          ניקוי עמוק
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTab("calculator");
-            setInnerTab("ai");
-          }}
-          className={`al-mobile-btn ${activeTab === "calculator" && innerTab === "ai" ? "al-mobile-btn--active" : ""}`}
-        >
-          יועץ AI
-        </button>
-        <button type="button" onClick={goToContactSection} className="al-mobile-btn">
-          קשר
-        </button>
-      </nav>
-
-      {/* Floating Buttons */}
-      <button type="button" onClick={() => setShowA11yModal(true)} className="al-a11y-fab">
-        נגישות
-      </button>
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="al-top-fab"
-        aria-label="חזרה למעלה"
-      >
-        ↑
-      </button>
-
       {/* Lightbox */}
-      {lightboxIdx !== null && (
+      {lightboxIdx !== null && GALLERY_ITEMS[lightboxIdx] && (
         <div className="al-modal-backdrop" onClick={() => setLightboxIdx(null)}>
-          <div style={{ maxWidth: 820, width: "100%", textAlign: "center" }} onClick={(e) => e.stopPropagation()}>
+          <div className="al-lightbox-card" onClick={(e) => e.stopPropagation()}>
             <img
               src={GALLERY_ITEMS[lightboxIdx].src}
               alt={GALLERY_ITEMS[lightboxIdx].alt}
-              style={{ maxWidth: "100%", maxHeight: "75vh", borderRadius: 14 }}
+              className="al-lightbox-img"
             />
-            <div style={{ marginTop: 12, display: "flex", justifyContent: "center", gap: 12 }}>
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxIdx((prev) => (prev === null ? 0 : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length))
-                }
-                className="al-btn-white"
-                style={{ padding: "8px 16px", fontSize: 14 }}
-              >
-                הקודם
-              </button>
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(null)}
-                className="al-btn-accent"
-                style={{ padding: "8px 16px", fontSize: 14 }}
-              >
+            <div className="al-lightbox-bar">
+              <span style={{ fontWeight: 700 }}>{GALLERY_ITEMS[lightboxIdx].alt}</span>
+              <button type="button" onClick={() => setLightboxIdx(null)} className="al-btn-accent">
                 סגור
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxIdx((prev) => (prev === null ? 0 : (prev + 1) % GALLERY_ITEMS.length))
-                }
-                className="al-btn-white"
-                style={{ padding: "8px 16px", fontSize: 14 }}
-              >
-                הבא
               </button>
             </div>
           </div>
@@ -1231,32 +1143,14 @@ export default function HomePage() {
       {showA11yModal && (
         <div className="al-modal-backdrop" onClick={() => setShowA11yModal(false)}>
           <div className="al-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="al-modal-header">
-              <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>הצהרת נגישות</h3>
-              <button
-                type="button"
-                onClick={() => setShowA11yModal(false)}
-                style={{ background: "none", border: "none", color: "#fff", fontSize: 20, cursor: "pointer" }}
-              >
-                ✕
-              </button>
-            </div>
-            <div className="al-modal-body">
-              <p>
-                אייר לייק שירותי מיזוג פועלת להנגשת השירות והמידע ללקוחות עם מוגבלויות. לפנייה בנושא נגישות ניתן
-                ליצור קשר בטלפון 072-222-00-22 או במייל amit@air-like.co.il.
-              </p>
-            </div>
-            <div className="al-modal-footer">
-              <button
-                type="button"
-                onClick={() => setShowA11yModal(false)}
-                className="al-btn-accent"
-                style={{ borderRadius: 10, padding: "8px 20px", fontSize: 14 }}
-              >
-                סגור
-              </button>
-            </div>
+            <h3 style={{ marginTop: 0, fontWeight: 900 }}>הצהרת נגישות</h3>
+            <p className="al-card-text" style={{ textAlign: "right" }}>
+              אייר לייק שירותי מיזוג פועלת להנגשת האתר לכלל האוכלוסייה. אם נתקלתם בקושי בנושא נגישות, נשמח לסייע
+              בטלפון 072-222-00-22 או במייל amit@air-like.co.il.
+            </p>
+            <button type="button" onClick={() => setShowA11yModal(false)} className="al-btn-accent">
+              סגור
+            </button>
           </div>
         </div>
       )}
@@ -1265,32 +1159,14 @@ export default function HomePage() {
       {showPrivacyModal && (
         <div className="al-modal-backdrop" onClick={() => setShowPrivacyModal(false)}>
           <div className="al-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="al-modal-header">
-              <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>מדיניות פרטיות</h3>
-              <button
-                type="button"
-                onClick={() => setShowPrivacyModal(false)}
-                style={{ background: "none", border: "none", color: "#fff", fontSize: 20, cursor: "pointer" }}
-              >
-                ✕
-              </button>
-            </div>
-            <div className="al-modal-body">
-              <p>
-                אייר לייק שירותי מיזוג מכבדת את פרטיות המשתמשים באתר. פרטים הנמסרים בעת פנייה לשירות או בקשת
-                הצעת מחיר משמשים למתן מענה ותיאום שירות בלבד. לשאלות בנושא פרטיות: amit@air-like.co.il.
-              </p>
-            </div>
-            <div className="al-modal-footer">
-              <button
-                type="button"
-                onClick={() => setShowPrivacyModal(false)}
-                className="al-btn-accent"
-                style={{ borderRadius: 10, padding: "8px 20px", fontSize: 14 }}
-              >
-                סגור
-              </button>
-            </div>
+            <h3 style={{ marginTop: 0, fontWeight: 900 }}>מדיניות פרטיות</h3>
+            <p className="al-card-text" style={{ textAlign: "right" }}>
+              הפרטים שתשאירו בטפסי יצירת הקשר או בהודעות משמשים למענה לפנייתכם ולמתן שירותי מיזוג אוויר בלבד.
+              לפניות בנושא פרטיות ניתן ליצור קשר במייל amit@air-like.co.il או בטלפון 072-222-00-22.
+            </p>
+            <button type="button" onClick={() => setShowPrivacyModal(false)} className="al-btn-accent">
+              סגור
+            </button>
           </div>
         </div>
       )}
